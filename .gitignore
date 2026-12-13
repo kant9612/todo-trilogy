@@ -1,0 +1,17 @@
+# Maven のビルド成果物
+target/
+
+# IntelliJ
+.idea/
+*.iml
+out/
+
+# macOS
+.DS_Store
+
+# ログ
+*.log
+logs/
+
+# 接続情報など（Phase 1 Step 6 で環境変数を使うときのため）
+.env
