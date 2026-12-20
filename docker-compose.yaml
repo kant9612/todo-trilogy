@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:17
+    container_name: todo-db
+    environment:
+      POSTGRES_DB: todo
+      POSTGRES_USER: todo
+      POSTGRES_PASSWORD: todo
+      TZ: Asia/Tokyo
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./spec/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./spec/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - todo-data:/var/lib/postgresql/data
+
+volumes:
+  todo-data:
